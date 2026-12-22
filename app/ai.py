@@ -147,11 +147,11 @@ def generate(
 
     # API key configuration
     if not key:
-        raise RuntimeError(
-            "AI configuration required. Please configure your "
-            "own Gemini API key in the .env file and restart "
-            "the application."
-        )
+                raise RuntimeError(
+            "AI service could not process the request. "
+            "Please configure your own valid Gemini API "
+            "key in the .env file and verify the model."
+        ) from None
 
     model = model.removeprefix("models/")
 
